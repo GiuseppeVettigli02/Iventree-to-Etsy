@@ -55,6 +55,21 @@
 			<artifactId>commons-codec</artifactId>
 			<version>1.15</version>
 		</dependency>
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-annotations</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>io.swagger.core.v3</groupId>
+			<artifactId>swagger-annotations</artifactId>
+			<version>2.2.52</version>
+			<scope>compile</scope>
+		</dependency>
 
 	</dependencies>
 
@@ -110,5 +125,90 @@
 			</plugin>
 		</plugins>
 	</build>
+	<profiles>
+		<profile>
+			<id>generate-etsy-model</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>io.swagger.codegen.v3</groupId>
+						<artifactId>swagger-codegen-maven-plugin</artifactId>
+						<version>3.0.81</version>
+						<executions>
+							<execution>
+								<goals>
+									<goal>generate</goal>
+								</goals>
+								<configuration>
+									<inputSpec>${basedir}/openapi/etsy-3.0.0.json</inputSpec>
+									<language>java</language>
+									<library>resttemplate</library>
+									<generateApiTests>false</generateApiTests>
+									<generateModelTests>false</generateModelTests>
+									<output>${project.basedir}/src/main</output>
+
+									<apiPackage>gen.etsy.api</apiPackage>
+									<invokerPackage>gen.etsy.invoker</invokerPackage>
+									<modelPackage>gen.etsy.model</modelPackage>
+									<generateApis>false</generateApis>
+									<generateSupportingFiles>false</generateSupportingFiles>
+									<generateApiDocumentation>false</generateApiDocumentation>
+									<generateModelDocumentation>false</generateModelDocumentation>
+									<configOptions>
+										<sourceFolder>java</sourceFolder>
+										<dateLibrary>java8</dateLibrary>
+										<hideGenerationTimestamp>true</hideGenerationTimestamp>
+									</configOptions>
+								</configuration>
+
+							</execution>
+						</executions>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+		<profile>
+			<id>generate-inventree-model</id>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>io.swagger.codegen.v3</groupId>
+						<artifactId>swagger-codegen-maven-plugin</artifactId>
+						<version>3.0.81</version>
+						<executions>
+							<execution>
+								<goals>
+									<goal>generate</goal>
+								</goals>
+								<configuration>
+									<inputSpec>${basedir}/openapi/inventree-511.yaml</inputSpec>
+									<language>java</language>
+									<library>resttemplate</library>
+									<generateApiTests>false</generateApiTests>
+									<generateModelTests>false</generateModelTests>
+									<output>${project.basedir}/src/main</output>
+
+									<apiPackage>gen.inventree.api</apiPackage>
+									<invokerPackage>gen.inventree.invoker</invokerPackage>
+									<modelPackage>gen.inventree.model</modelPackage>
+									<generateApis>false</generateApis>
+									<generateSupportingFiles>false</generateSupportingFiles>
+									<generateApiDocumentation>false</generateApiDocumentation>
+									<generateModelDocumentation>false</generateModelDocumentation>
+									<configOptions>
+										<openapiNormalizer>SIMPLIFY_ANYOF_STRING_AND_ENUM_STRING=true</openapiNormalizer>
+										<sourceFolder>java</sourceFolder>
+										<dateLibrary>java8</dateLibrary>
+										<hideGenerationTimestamp>true</hideGenerationTimestamp>
+									</configOptions>
+								</configuration>
+
+							</execution>
+						</executions>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+	</profiles>
 
 </project>

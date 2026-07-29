@@ -3,6 +3,8 @@ package com.ite.app.inventreetoetsy.service;
 import java.time.Instant;
 import java.util.Base64;
 
+import gen.etsy.model.ApplicationScopesBody;
+import gen.etsy.model.ShopListing;
 import org.apache.commons.codec.digest.HmacUtils;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
@@ -32,7 +34,7 @@ public class EtsyServiceImpl implements EtsyService {
     @Override
     public void handlePaidEvent(String webhookId, String webHookTimestamp, String webhookSignature, EtsyWebhookRequest request) {
         checkRequest(webhookId, Long.parseLong(webhookSignature), webhookSignature, request);
-        //restClient.get().uri(request.resource_url()).retrieve().body();
+        restClient.get().uri(request.resource_url()).retrieve().body(ShopListing.class);
     }
 
     private void checkRequest(String webhookId, long webHookTimestamp, String webhookSignature, EtsyWebhookRequest request) {
