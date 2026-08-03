@@ -1,6 +1,7 @@
 package com.ite.app.inventreetoetsy;
 
 import com.ite.app.inventreetoetsy.service.auth.EtsyTokenManager;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
@@ -32,13 +33,16 @@ public class InventreeToEtsyApplication {
 		return RestClient.create();
 	}
 	@Bean(name = "etsyClient")
-	RestClient etsyClient(EtsyTokenManager manager) {
+	RestClient etsyClient(EtsyTokenManager manager, @Value("${etsy.clientid.secret}") String etsyClientIdSecret) {
 
 		return RestClient.builder()
 				.requestInterceptor((request, body, execution) -> {
 
 					request.getHeaders().setBearerAuth(
 							manager.getAccessToken()
+					);
+					request.getHeaders().set("x-api-key",
+							etsyClientIdSecret
 					);
 
 					return execution.execute(request, body);

@@ -15,7 +15,7 @@ import lombok.extern.slf4j.Slf4j;
 
 
 @RestController
-@RequestMapping("/hook")
+@RequestMapping("/webhook")
 @Slf4j
 public class WebhookController {
 
@@ -34,9 +34,9 @@ public class WebhookController {
     public ResponseEntity<Void> handlePaidEvent(@RequestHeader(name = "webhook-id") String webhookId,
             @RequestHeader(name = "webhook-timestamp") String webHookTimestamp,
             @RequestHeader(name = "webhook-signature") String webhookSignature,
-            @RequestBody EtsyWebhookRequest request) {
+            @RequestBody String request) {
         log.info("fromEtsy request: {}", request);
-
+        etsyService.handlePaidEvent(webhookId,webHookTimestamp,webhookSignature,request);
         return ResponseEntity.ok().build();
     }
 
