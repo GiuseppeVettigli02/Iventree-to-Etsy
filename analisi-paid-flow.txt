@@ -1,4 +1,4 @@
 Webhook etsy piad ->
         creare customer su inventree con /api/company/ ->
-            creare ordine con /api/order/po/ ->
+            creare ordine con /api/order/so/ ->
                 creare una build collegandola con il project_code
